@@ -1,6 +1,5 @@
 pipeline {
-    agent any
-
+   agent {label 'Built-In Node'}
     stages {
         stage('Checkout') {
             steps {
