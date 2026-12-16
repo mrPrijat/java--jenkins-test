@@ -1,5 +1,5 @@
 pipeline {
-   agent any
+   agent {label 'jenkis'}
     stages {
         stage('Checkout') {
             steps {
