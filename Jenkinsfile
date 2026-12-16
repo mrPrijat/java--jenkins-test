@@ -1,4 +1,5 @@
 pipeline {
+    
     agent { label 'vinod' }
     stages {
         stage('Checkout') {
