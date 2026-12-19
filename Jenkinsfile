@@ -1,6 +1,6 @@
 pipeline {
 
-    agent { label 'vinod' }
+    agent { label 'agent-j' }
     
     stages {
         stage('Checkout') {
