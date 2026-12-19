@@ -160,7 +160,13 @@ Inbound rules of the controller's `jenkins-java` security group:
 These rules suit a short-lived lab. See [Security Hardening](#security-hardening) before using them for anything else.
 
 <p align="center">
+  <img src="screenshoot/1.png" alt="Inbound rules of the jenkins-java security group (account ID redacted)" width="90%">
+</p>
+<p align="center">
   <img src="screenshoot/2.png" alt="EC2 launch wizard for the Jenkins controller" width="90%">
+</p>
+<p align="center">
+  <img src="screenshoot/12.png" alt="EC2 launch wizard for the AGENT-J build agent (account details redacted)" width="90%">
 </p>
 
 ### 2. Install Jenkins on the controller
@@ -187,6 +193,12 @@ sudo systemctl status jenkins       # should show "active (running)"
 ```
 
 > If the key URL ever changes, use the current one from the [official Jenkins Linux installation guide](https://www.jenkins.io/doc/book/installing/linux/).
+
+The command history, the Java version and the running Jenkins service on the controller:
+
+<p align="center">
+  <img src="screenshoot/3.png" alt="Controller terminal: installation commands, Java version and Jenkins service status (admin password redacted)" width="90%">
+</p>
 
 ### 3. Unlock Jenkins and run the setup wizard
 
@@ -225,6 +237,10 @@ javac -version
 mvn -version
 ```
 
+<p align="center">
+  <img src="screenshoot/13.png" alt="Agent terminal: JDK 21 and Maven installation commands" width="75%">
+</p>
+
 ### 5. Connect the agent to the controller over SSH
 
 **On the controller**, as the `ubuntu` user, generate a key pair:
@@ -234,11 +250,19 @@ ssh-keygen -t ed25519
 cat ~/.ssh/id_ed25519.pub     # public key: goes to the agent
 ```
 
+<p align="center">
+  <img src="screenshoot/14.png" alt="Controller terminal: ssh-keygen output and key files (private key redacted)" width="75%">
+</p>
+
 **On the agent**, append that public key to `~/.ssh/authorized_keys`:
 
 ```bash
 echo "<PUBLIC_KEY_FROM_CONTROLLER>" >> ~/.ssh/authorized_keys
 ```
+
+<p align="center">
+  <img src="screenshoot/15.png" alt="Agent terminal: authorized_keys containing the controller's public key" width="75%">
+</p>
 
 **In Jenkins**, add the private key as a credential: **Manage Jenkins → Credentials → Add Credentials**.
 
