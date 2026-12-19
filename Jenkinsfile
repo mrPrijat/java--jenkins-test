@@ -1,6 +1,6 @@
 pipeline {
 
-    agent { label 'agent-j' }
+    agent { label 'Agent-j' }
     
     stages {
         stage('Checkout') {
